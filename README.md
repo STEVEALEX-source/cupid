@@ -1,8 +1,8 @@
-# cupid meow
+# cupid 
 
 A browser-based player for LÖVE (.love) games. Run Lua2D games instantly in any modern WebAssembly-capable browser — no installation, no download.
 
-## What is cupid meow?
+## What is cupid?
 
 cupid meow is a web app that loads and runs `.love` game archives entirely in the browser. It compiles the LÖVE2D engine to WebAssembly (love.wasm) and provides a user interface for selecting and playing games. No native installation required — drop a .love file onto the page or use the built-in file picker, and the game runs in the canvas.
 
@@ -10,20 +10,20 @@ It's designed for the LÖVE community to share games easily. Developers package 
 
 ## How to play
 
-1. **Start a web server in the cupid meow folder**  
+1. Start a web server in the cupid meow folder**  
    Open a terminal here and run:  
    ```bash
    python -m http.server
    ```
 
-2. **Open the page**  
+2. Open the page**  
    Go to `http://localhost:8000` in your browser.
 
-3. **Load a game**  
+3. Load a game**  
    - Drag a `.love` file onto the canvas, or  
    - Click the file picker button and select a `.love` file from your computer.
 
-4. **Play**  
+4. Play**  
    The game initializes and appears in the canvas. Use the game's own controls (typically arrow keys / WASD for movement, space for jump, etc.).
 
 **Important**: The web server is required. Opening the page with `file://` won't work — WebAssembly sandbox restrictions prevent loading the .love archive directly from the filesystem.
