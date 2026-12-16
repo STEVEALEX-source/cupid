@@ -97,15 +97,6 @@ That's it — LÖVE expects game files at the archive root.
 - Open the browser console if something looks wrong — errors will show there
 - The player works in modern browsers with WebAssembly support
 
-Made with ❤️ for the LÖVE community. If you build a game with cupid, drop a link — I'd love to see what you make!
+Made with ❤️ for the LÖVE community. 
 
 ## Screenshots
-
-Below are illustrative placeholders. Replace with actual screenshots of your game or the cupid UI as needed.
-
-| Mode | Description |
-|------|-------------|
-| ![Splash screen](placeholder-splash.png) | The splash screen with the default Cupid heart logo |
-| ![Game in fit mode](placeholder-game-fit.png) | Game running with `?scale=fit` |
-| ![Game in integer mode](placeholder-game-integer.png) | Pixel art game with `?scale=integer` |
-| ![Embedded mode](placeholder-embedded.png) | Player embedded in an iframe with toolbar |
