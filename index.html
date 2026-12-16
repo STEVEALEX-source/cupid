@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="love-game" content="game.love">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>cupid</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%237a0c38' d='M3 1h10v1h-10zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h10v1h-10z'/%3E%3Cpath fill='%23ffcde1' d='M3 2h10v1h-10zM2 3h1v1h-1zM13 3h1v1h-1z'/%3E%3Cpath fill='%23ff8fbd' d='M3 3h10v1h-10zM2 4h12v1h-12zM2 5h3v1h-3zM7 5h2v1h-2zM11 5h3v1h-3zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1z'/%3E%3Cpath fill='%23ffffff' d='M5 5h2v1h-2zM9 5h2v1h-2zM4 6h8v1h-8zM4 7h8v1h-8zM4 8h8v1h-8zM5 9h6v1h-6zM6 10h4v1h-4zM7 11h2v1h-2z'/%3E%3Cpath fill='%23b5124f' d='M2 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h4v1h-4zM10 10h4v1h-4zM2 11h5v1h-5zM9 11h5v1h-5zM2 12h12v1h-12zM3 13h10v1h-10z'/%3E%3Cpath fill='%23160a2e' d='M1 13h1v1h-1zM14 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM3 15h10v1h-10z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="player.css">
+<!-- The engine's JavaScript downloads while player.js does. love.wasm isn't
+     preloaded here: Chromium doesn't keep compiled code for a preloaded
+     response, so player.js fetches it as soon as it runs. -->
+<link rel="modulepreload" href="love.mjs?v=546b7ce4da57">
+</head>
+<body>
+<div id="stage">
+  <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+</div>
+
+<!-- The splash screen while the game loads (splash.png and splash.json in
+     the .love), and messages when something goes wrong or the game ends. -->
+<div id="overlay" hidden>
+  <div class="splash">
+    <img id="splash-image" alt="" hidden>
+    <!--logo:mark 4 id="splash-mark" class="mark" aria-hidden="true"--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" id="splash-mark" class="mark" aria-hidden="true"><path fill="#7a0c38" d="M3 1h10v1h-10zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h10v1h-10z"/><path fill="#ffcde1" d="M3 2h10v1h-10zM2 3h1v1h-1zM13 3h1v1h-1z"/><path fill="#ff8fbd" d="M3 3h10v1h-10zM2 4h12v1h-12zM2 5h3v1h-3zM7 5h2v1h-2zM11 5h3v1h-3zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1z"/><path fill="#ffffff" d="M5 5h2v1h-2zM9 5h2v1h-2zM4 6h8v1h-8zM4 7h8v1h-8zM4 8h8v1h-8zM5 9h6v1h-6zM6 10h4v1h-4zM7 11h2v1h-2z"/><path fill="#b5124f" d="M2 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h4v1h-4zM10 10h4v1h-4zM2 11h5v1h-5zM9 11h5v1h-5zM2 12h12v1h-12zM3 13h10v1h-10z"/><path fill="#160a2e" d="M1 13h1v1h-1zM14 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM3 15h10v1h-10z"/></svg><!--/logo:mark-->
+    <p id="splash-caption">Runs on Cupid</p>
+  </div>
+  <div class="foot">
+    <div class="bar"><div id="overlay-progress"></div></div>
+    <div id="overlay-status" role="status"></div>
+    <button id="play-button" class="play" type="button" aria-label="Play again" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+    </button>
+    <label id="file-picker" hidden>
+      Drop a <code>.love</code> file here, or <u>choose one</u>
+      <input type="file" accept=".zip,.love" hidden>
+    </label>
+  </div>
+</div>
+
+<div id="dialog-bar" role="dialog" aria-labelledby="dialog-title" hidden>
+  <span id="dialog-title"></span>
+  <button id="dialog-ok"></button>
+  <button id="dialog-cancel"></button>
+</div>
+
+<div id="toolbar" hidden>
+  <button id="btn-fullscreen" title="Fullscreen (F11)" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+</div>
+
+<script type="module" src="player.js"></script>
+<script>window.__CF$cv$params={r:'a6abbc44cf4354a4',t:'MTc5NzQwMzYzMw==',u:'01a05b9720e976f1b91078a2468be774',ut:'CuoP8u0mlPvJ5qyvwGz6CHTNQ_PPfVVdmIUzzoj89as3sXu-K_1mHGGH3S4beqtmKUoRqY6HRA7m8TQSdeW389wzEMbGWrsmxBpXdgKMbuh2d_kuSG2GXXCRgDSxLvVxwUKinzQwA9-9AC-nqPCvFobnfWLUzMiCKSemI_wb39zVoFUYnj0pQjZehtpIHEWRnw',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6abbc44cf4354a4',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
