@@ -37,15 +37,15 @@ cupid meow is built with web standards and the LÖVE2D engine compiled to WebAss
 - **love.mjs** — An ESM JavaScript module that bootstraps the Wasm module. It sets up a virtual file system (MEMFS), instantiates the Wasm binary, and forwards LÖVE event callbacks (draw, update, keypressed, etc.) to the page's canvas and UI.
 
 - **player.js** — Core game runner logic (approximately 798 lines). It manages:
-  - Drag-and-drop and the File API for .love selection
-  - ZIP parsing to extract games from .love archives (finds the 0x06054b50 signature, traverses the central directory, matches file names, and decompresses entries with deflate)
-  - Splash screen rendering from splash.png and splash.json inside the .love
-  - Save data persistence via localStorage (per-game, ~4096 byte limit)
-  - Audio context resume for browser autoplay policies
-  - Fullscreen toggle (F11 or toolbar button)
-  - Screenshot capture using canvas to PNG
-  - URL parameter handling: `?game=path/to/game.love`, `?embed=1`, `?save=`, `?saves=`
-  - PostMessage handoff for embedded (iframe) mode
+- Drag-and-drop and the File API for .love selection
+- ZIP parsing to extract games from .love archives (finds the 0x06054b50 signature, traverses the central directory, matches file names, and decompresses entries with deflate)
+- Splash screen rendering from splash.png and splash.json inside the .love
+- Save data persistence via localStorage (per-game, ~4096 byte limit)
+- Audio context resume for browser autoplay policies
+- Fullscreen toggle (F11 or toolbar button)
+- Screenshot capture using canvas to PNG
+- URL parameter handling: `?game=path/to/game.love`, `?embed=1`, `?save=`, `?saves=`
+- PostMessage handoff for embedded (iframe) mode
 
 - **player.css** — Interface styling. Dark theme, accent color #ff3d8b, splash screen, progress bar, file picker, toolbar, and pixelated scaling mode for retro-style games. Also includes responsive design for both regular and embedded (iframe) modes.
 
@@ -59,17 +59,17 @@ cupid meow is built with web standards and the LÖVE2D engine compiled to WebAss
 
 ## Project structure
 
-```
+
 cupid-web/
-├── README.md        ← This file
-├── index.html       ← Entry point
-├── love.mjs         ← Wasm bootstrap (ESM module)
-├── player.js        ← Core game runner logic
-├── player.css       ← Interface styling
-├── love.wasm        ← LÖVE2D engine (WebAssembly)
-├── game.love        ← Sample .love archive for demo
-└── assets/          ← Additional project assets
-```
+ README.md         This file
+ index.html        Entry point
+ love.mjs         Wasm bootstrap (ESM module)
+ player.js         Core game runner logic
+ player.css        Interface styling
+ love.wasm         LÖVE2D engine (WebAssembly)
+ game.love         Sample .love archive for demo
+ assets/           Additional project assets
+
 
 ## Playing meow-game in cupid meow
 
